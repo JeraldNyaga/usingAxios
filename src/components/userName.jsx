@@ -1,7 +1,7 @@
 import { useState } from "react";
-// import axios from "axios";
+import axios from "axios";
 
-const BASE_URL = "";
+const BASE_URL = "https://www.course-api.com/axios-tutorial-post";
 
 export function UserForm() {
 	const [formData, setFormData] = useState({
@@ -20,25 +20,37 @@ export function UserForm() {
 		});
 	}
 
+	async function handleSubmit(e) {
+		e.preventDefault();
+		try {
+			const response = await axios.post(BASE_URL, { ...formData } );
+			console.log(response);
+		} catch (error) {
+			console.log(error.response);
+		}
+	}
+
 	return (
 		<>
-			<form>
-				<label htmlFor="userMail">Enter Email</label> <br />
+			<form onSubmit={handleSubmit}>
+				<label htmlFor="email">Enter Email</label> <br />
 				<input
 					type="email"
-					name="userMail"
-					id="userMail"
+					name="email"
+					id="email"
 					onChange={handleFormData}
-					value={formData.email}
+					value={formData.userMail}
 				/>
 				<label htmlFor="">Name</label>
 				<input
 					type="text"
-					name="userName"
-					id="userName"
+					name="name"
+					id="name"
 					onChange={handleFormData}
-					value={formData.name}
+					value={formData.userName}
 				/>
+                <br />
+                <input type="submit" value="Submit" />
 			</form>
 			{console.log(formData)}
 		</>

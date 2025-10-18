@@ -1,12 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 const BASE_URL = "https://randomfox.ca/floof/";
 
 export function FirstRequest(){
+  const [image, setImage] = useState(null)
   async function fetchData (cancelToken){
     try {
       const response = await axios(BASE_URL, { cancelToken });
-      console.log(response.data);
+      setImage(response.data.image);
       
     } catch (error) {
       if (axios.isCancel(error)) {
@@ -25,5 +26,5 @@ export function FirstRequest(){
     }
   }, []);
 
-  return <h2>Hey I am happy!</h2>;
+  return <img style={{width: '200px', margin: '20px'}} src={image} alt="An Image of fox" />;
 };
